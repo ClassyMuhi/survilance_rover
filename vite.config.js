@@ -1,11 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import basicSsl from "@vitejs/plugin-basic-ssl";
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    chunkSizeWarningLimit: 2000, // handle warning on vendor.js bundle size
+  plugins: [react(), basicSsl()],
+  server: {
+    host: true,
+    https: true,
   },
-  base: "/yolov8-tfjs/",
 });
